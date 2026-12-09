@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    {% load static %}
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">🛒 My Shopping Cart</h2>
+
+    {% if books %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Book Name</th>
+                    <th>Original Price</th>
+                    <th>Discount</th>
+                    <th>Offer Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in books %}
+
+                <tr>
+
+                    <td>{{ item.book.title }}</td>
+
+                    <td>
+                        <del class="text-danger">
+                            ₹{{ item.original_price|floatformat:2 }}
+                        </del>
+                    </td>
+
+                    <td>
+                        {% if item.book.discount_percentage > 0 %}
+                            <span class="badge bg-success">
+                                {{ item.book.discount_percentage }}% OFF
+                            </span>
+                        {% else %}
+                            No Discount
+                        {% endif %}
+                    </td>
+
+                    <td class="text-success fw-bold">
+                        ₹{{ item.offer_price|floatformat:2 }}
+                    </td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td class="fw-bold">
+                        ₹{{ item.subtotal|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'remove_from_cart' item.book.id %}"
+                           class="btn btn-danger btn-sm">
+                            Remove
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h4 class="text-end text-success mt-4">
+        Total Amount: ₹{{ total|floatformat:2 }}
+    </h4>
+
+    <div class="text-end mt-4">
+
+        <a href="{% url 'payment' %}"
+           class="btn btn-success btn-lg">
+            Proceed to Payment →
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <h4 class="text-center text-danger">
+        Your Cart is Empty!
+    </h4>
+
+    {% endif %}
+
+    <div class="text-center mt-4">
+
+        <a href="{% url 'book_list' %}" class="btn btn-primary">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
